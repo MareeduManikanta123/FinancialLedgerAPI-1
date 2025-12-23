@@ -2,6 +2,8 @@
 
 **Double-Entry Bookkeeping System (Node.js + MySQL)**
 
+---
+
 ## 📌 Overview
 
 The **Financial Ledger API** is a backend service that implements a **robust double-entry bookkeeping system** similar to those used in real banking and financial platforms.
@@ -10,29 +12,29 @@ The application focuses on **data integrity, auditability, and correctness**, en
 
 This project demonstrates practical understanding of:
 
-* Double-entry accounting
-* ACID database transactions
-* Concurrency handling
-* Ledger-based balance calculation
-* Secure backend design
+- Double-entry accounting  
+- ACID database transactions  
+- Concurrency handling  
+- Ledger-based balance calculation  
+- Secure backend design  
 
 ---
 
 ## 🎯 Objectives
 
-* Implement a **ledger-based financial system** where balances are derived from transaction history
-* Enforce **double-entry bookkeeping** for all money movements
-* Ensure **ACID properties** for every financial operation
-* Prevent **negative balances and overdrafts**
-* Provide a **verifiable and immutable audit trail**
-* Design a clean, modular backend architecture
+- Implement a **ledger-based financial system** where balances are derived from transaction history  
+- Enforce **double-entry bookkeeping** for all money movements  
+- Ensure **ACID properties** for every financial operation  
+- Prevent **negative balances and overdrafts**  
+- Provide a **verifiable and immutable audit trail**  
+- Design a clean, modular backend architecture  
 
 ---
 
 ## 🛠️ Tech Stack
 
 | Layer              | Technology             |
-| ------------------ | ---------------------- |
+|-------------------|------------------------|
 | Runtime            | Node.js                |
 | Framework          | Express.js             |
 | Database           | MySQL                  |
@@ -46,6 +48,7 @@ This project demonstrates practical understanding of:
 ## 📁 Project Structure
 
 ```
+
 FinancialLedgerAPI/
 ├── src/
 │   ├── controllers/
@@ -72,6 +75,7 @@ FinancialLedgerAPI/
 ├── .gitignore
 ├── package.json
 └── README.md
+
 ```
 
 ---
@@ -82,12 +86,12 @@ FinancialLedgerAPI/
 
 Represents a user-owned financial account.
 
-* `id`
-* `user_id`
-* `account_type` (checking, savings)
-* `currency`
-* `status`
-* `created_at`
+- `id`
+- `user_id`
+- `account_type` (checking, savings)
+- `currency`
+- `status`
+- `created_at`
 
 > ⚠️ **Balance is NOT stored**. It is calculated dynamically from ledger entries.
 
@@ -97,11 +101,11 @@ Represents a user-owned financial account.
 
 Represents the **intent** to move money.
 
-* `id` (UUID)
-* `type` (deposit, withdrawal, transfer)
-* `status`
-* `description`
-* `created_at`
+- `id` (UUID)
+- `type` (deposit, withdrawal, transfer)
+- `status`
+- `description`
+- `created_at`
 
 ---
 
@@ -109,12 +113,12 @@ Represents the **intent** to move money.
 
 Immutable financial records.
 
-* `id` (UUID)
-* `account_id`
-* `transaction_id`
-* `entry_type` (credit / debit)
-* `amount`
-* `entry_timestamp`
+- `id` (UUID)
+- `account_id`
+- `transaction_id`
+- `entry_type` (credit / debit)
+- `amount`
+- `entry_timestamp`
 
 > Ledger entries are **append-only** and never updated or deleted.
 
@@ -125,16 +129,15 @@ Immutable financial records.
 Every financial operation creates **balanced ledger entries**:
 
 | Operation  | Ledger Entries     |
-| ---------- | ------------------ |
+|-----------|--------------------|
 | Deposit    | 1 Credit           |
 | Withdrawal | 1 Debit            |
 | Transfer   | 1 Debit + 1 Credit |
 
 For transfers:
-
-* Debit from source account
-* Credit to destination account
-* Net sum = **0**
+- Debit from source account  
+- Credit to destination account  
+- Net sum = **0**
 
 This guarantees accounting correctness.
 
@@ -144,16 +147,16 @@ This guarantees accounting correctness.
 
 All financial operations are executed inside **database transactions**:
 
-* **Atomicity**
+- **Atomicity**  
   All steps succeed or fail together
 
-* **Consistency**
+- **Consistency**  
   Ledger always remains balanced
 
-* **Isolation**
+- **Isolation**  
   `SELECT ... FOR UPDATE` is used to lock rows during balance checks
 
-* **Durability**
+- **Durability**  
   Once committed, data is permanently stored
 
 ---
@@ -168,49 +171,31 @@ Before debiting an account:
 4. Database transaction is rolled back
 
 This prevents:
-
-* Overdrafts
-* Race conditions
-* Concurrent double-spending
+- Overdrafts  
+- Race conditions  
+- Concurrent double-spending  
 
 ---
 
 ## 📐 Architecture Diagram
 
-The diagram below illustrates the flow of a transfer transaction:
-
-* Client → API Routes
-* Controllers → Services
-* Services → Database (within a transaction)
-* Ledger entries written atomically
-
-```
-Client
-  ↓
-Routes
-  ↓
-Controllers
-  ↓
-Services
-  ↓
-MySQL (ACID Transaction)
+📎 See architecture diagram:  
 ```
 
-📎 See full diagram:
-`docs/architecture.png`
+docs/architecture.png
+
+```
 
 ---
 
 ## 🗄️ Database Schema (ERD)
 
-The ERD shows:
+📎 See ERD diagram:  
+```
 
-* Relationships between accounts, transactions, and ledger entries
-* Foreign key constraints
-* One-to-many relationships
+docs/erd.png
 
-📎 See ERD diagram:
-`docs/erd.png`
+```
 
 ---
 
@@ -219,18 +204,18 @@ The ERD shows:
 ### Accounts
 
 | Method | Endpoint               | Description              |
-| ------ | ---------------------- | ------------------------ |
-| POST   | `/accounts`            | Create account           |
-| GET    | `/accounts/:id`        | Get account with balance |
-| GET    | `/accounts/:id/ledger` | Get ledger entries       |
+|------|------------------------|--------------------------|
+| POST | `/accounts`            | Create account           |
+| GET  | `/accounts/:id`        | Get account with balance |
+| GET  | `/accounts/:id/ledger` | Get ledger entries       |
 
 ### Transactions
 
 | Method | Endpoint                 | Description    |
-| ------ | ------------------------ | -------------- |
-| POST   | `/transactions/deposit`  | Deposit funds  |
-| POST   | `/transactions/withdraw` | Withdraw funds |
-| POST   | `/transactions/transfer` | Transfer funds |
+|------|--------------------------|----------------|
+| POST | `/transactions/deposit`  | Deposit funds  |
+| POST | `/transactions/withdraw` | Withdraw funds |
+| POST | `/transactions/transfer` | Transfer funds |
 
 ---
 
@@ -239,40 +224,27 @@ The ERD shows:
 A complete Postman collection is included.
 
 📂 Location:
-
 ```
+
 postman/ledger-api.postman_collection.json
-```
 
-This collection contains:
-
-* Health Check
-* Account creation
-* Deposit
-* Withdrawal
-* Transfer
-* Ledger queries
+````
 
 ---
 
 ## ⚙️ Local Setup Instructions
 
 ### 1️⃣ Clone Repository
-
 ```bash
 git clone <your-repo-url>
 cd FinancialLedgerAPI
-```
-
----
+````
 
 ### 2️⃣ Install Dependencies
 
 ```bash
 npm install
 ```
-
----
 
 ### 3️⃣ Setup Environment Variables
 
@@ -290,8 +262,6 @@ PORT=3000
 > ⚠️ `.env` is ignored by Git.
 > Use `.env.example` as reference.
 
----
-
 ### 4️⃣ Initialize Database
 
 ```bash
@@ -299,8 +269,6 @@ mysql -u root -p
 USE ledger_db;
 SOURCE sql/init.sql;
 ```
-
----
 
 ### 5️⃣ Start Server
 
@@ -330,17 +298,9 @@ This project satisfies all evaluation criteria:
 
 ---
 
-## 📌 Notes
-
-* No financial balances are stored directly
-* Ledger entries are immutable
-* Concurrency issues are explicitly handled
-* System behavior mirrors real financial platforms
-
----
-
 ## 🏁 Conclusion
 
 This project demonstrates a **production-grade approach** to building reliable financial systems, focusing on correctness, integrity, and auditability rather than simple CRUD operations.
+
 
 
