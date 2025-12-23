@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Ledger API",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "Postman collection for Financial Ledger API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"account_type\": \"checking\",\n  \"currency\": \"INR\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/accounts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["accounts"]
+        }
+      }
+    },
+    {
+      "name": "Get Account By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/accounts/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["accounts", "1"]
+        }
+      }
+    },
+    {
+      "name": "Get Account Ledger",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/accounts/1/ledger",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["accounts", "1", "ledger"]
+        }
+      }
+    },
+    {
+      "name": "Deposit",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account_id\": 1,\n  \"amount\": 1000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/transactions/deposit",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["transactions", "deposit"]
+        }
+      }
+    },
+    {
+      "name": "Withdrawal",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account_id\": 1,\n  \"amount\": 500\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/transactions/withdraw",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["transactions", "withdraw"]
+        }
+      }
+    },
+    {
+      "name": "Transfer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"from_account_id\": 1,\n  \"to_account_id\": 2,\n  \"amount\": 10,\n  \"description\": \"Rent\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/transactions/transfer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["transactions", "transfer"]
+        }
+      }
+    }
+  ]
+}
