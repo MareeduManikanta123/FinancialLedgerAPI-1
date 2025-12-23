@@ -283,6 +283,14 @@ http://localhost:3000
 ```
 
 ---
+## 🐳 Docker Setup
+
+The application is containerized using Docker and Docker Compose.
+
+### Run using Docker
+docker-compose up --build
+
+---
 
 ## ✅ Evaluation Readiness
 
@@ -297,6 +305,8 @@ This project satisfies all evaluation criteria:
 * ✔ Clear documentation and diagrams
 
 ---
+
+
 
 ## 🏁 Conclusion
 
